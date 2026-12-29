@@ -1,0 +1,498 @@
+/* ============================================================================
+ * TEMA MOBILE GAYA BCA MOBILE (CLEAN WHITE EDITION) + ANIMASI LEMBUT 60FPS
+ * Proyek UPJA Tunas Harapan — Khusus Layar HP (< 768px)
+ * ============================================================================ */
+
+:root {
+  --bca-blue-dark: #0052a3;
+  --bca-blue-main: #0066be;
+  --bca-blue-light: #1e90e6;
+  --bca-accent-end: #4f46e5;
+  --bca-soft-bg: #eff6ff;
+  --bca-soft-border: #dbeafe;
+  --bca-glow: rgba(0, 82, 163, 0.45);
+  --bca-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bca-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Utilitas Tema Dinamis untuk Mobile & Desktop */
+.upja-grad-header {
+  background: linear-gradient(95deg, var(--bca-blue-dark) 0%, var(--bca-blue-main) 52%, var(--bca-blue-light) 100%) !important;
+}
+.upja-grad-card {
+  background: linear-gradient(135deg, var(--bca-blue-dark) 0%, var(--bca-blue-light) 100%) !important;
+}
+.upja-bg-dark {
+  background-color: var(--bca-blue-dark) !important;
+}
+.upja-btn-primary {
+  background-color: var(--bca-blue-main) !important;
+  color: #ffffff !important;
+}
+.upja-btn-primary:hover {
+  background-color: var(--bca-blue-dark) !important;
+}
+.upja-text-primary {
+  color: var(--bca-blue-main) !important;
+}
+.upja-text-dark {
+  color: var(--bca-blue-dark) !important;
+}
+.upja-text-light {
+  color: var(--bca-blue-light) !important;
+}
+.upja-soft-badge {
+  background-color: var(--bca-soft-bg) !important;
+  border-color: var(--bca-soft-border) !important;
+  color: var(--bca-blue-dark) !important;
+}
+.upja-tab-active {
+  border-bottom-color: var(--bca-blue-main) !important;
+  color: var(--bca-blue-main) !important;
+}
+
+.theme-swatch-btn {
+  transition: transform 0.2s var(--bca-spring), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.theme-swatch-btn:active {
+  transform: scale(0.93);
+}
+.theme-swatch-btn.is-selected {
+  border-color: var(--bca-blue-main) !important;
+  background-color: var(--bca-soft-bg) !important;
+  box-shadow: 0 0 0 2px var(--bca-soft-border);
+}
+
+@media (max-width: 767.98px) {
+  body {
+    background-color: #ffffff !important;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior-y: contain;
+  }
+
+  /* Bottom Sheet Modal style di HP agar jauh lebih nyaman dijangkau jempol */
+  .upja-modal-backdrop {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .upja-modal-card {
+    border-radius: 26px 26px 0 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 90dvh !important;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+    transform: translateY(32px) scale(1) !important;
+    transition: transform 0.32s var(--bca-ease-out), opacity 0.25s ease !important;
+  }
+
+  .upja-modal-backdrop:not(.opacity-0) .upja-modal-card {
+    transform: translateY(0) scale(1) !important;
+  }
+
+  .upja-sheet-handle {
+    display: block !important;
+  }
+
+  #toastContainer {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 0 !important;
+    left: 0 !important;
+    max-width: 100% !important;
+    padding: 0 16px !important;
+  }
+}
+
+/* Header Atas Mobile Putih Bersih */
+.bca-topbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #eef2f6;
+}
+
+/* Lampu Indikator Status Kotak Rounded Khas BCA Mobile */
+.bca-status-lamp {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s var(--bca-spring);
+}
+.bca-status-lamp.is-online {
+  background: linear-gradient(145deg, #8ee000, #66b800);
+  box-shadow: 0 0 0 3px rgba(118, 200, 0, 0.2);
+}
+.bca-status-lamp.is-loading {
+  background: linear-gradient(145deg, #fbbf24, #d97706);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+  animation: bcaSoftPulse 1.3s ease-in-out infinite;
+}
+.bca-status-lamp.is-demo {
+  background: linear-gradient(145deg, #94a3b8, #64748b);
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+}
+
+/* Banner Saldo Gaya Kapsul Gradient BCA Mobile (Mengikuti Tema Aktif) */
+.bca-saldo-banner {
+  background: linear-gradient(100deg, var(--bca-blue-light) 0%, var(--bca-blue-main) 52%, var(--bca-accent-end) 100%);
+  box-shadow: 0 12px 26px -10px var(--bca-glow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s var(--bca-spring), box-shadow 0.24s ease, background 0.3s ease;
+}
+.bca-saldo-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.16) 48%, transparent 72%);
+  transform: translateX(-100%);
+  animation: bcaBannerSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.bca-saldo-banner:active {
+  transform: scale(0.985);
+}
+
+/* Ikon Squircle Biru Ikonik Gaya BCA Mobile */
+.bca-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  animation: bcaTileIn 0.42s var(--bca-ease-out) forwards;
+}
+
+.bca-squircle {
+  width: 64px;
+  height: 64px;
+  border-radius: 26%;
+  background: linear-gradient(150deg, var(--bca-blue-light) 0%, var(--bca-blue-main) 56%, var(--bca-blue-dark) 100%);
+  box-shadow:
+    0 10px 18px -8px var(--bca-glow),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+  position: relative;
+  transition: transform 0.22s var(--bca-spring), box-shadow 0.22s ease, filter 0.2s ease, background 0.3s ease;
+}
+
+.bca-tile:hover .bca-squircle {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    0 16px 26px -10px var(--bca-glow),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.2);
+}
+
+.bca-tile:active .bca-squircle {
+  transform: scale(0.9);
+  box-shadow: 0 4px 10px -4px var(--bca-glow);
+  filter: brightness(0.96);
+}
+
+/* Skala & sentuhan khusus PC (>= 768px) agar Clean White seragam dengan HP */
+@media (min-width: 768px) {
+  body {
+    background-color: #f8fafc !important;
+  }
+
+  .bca-desktop-tile .bca-squircle {
+    width: 62px;
+    height: 62px;
+    font-size: 22px;
+  }
+
+  .bca-desktop-tile .bca-tile-label {
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .bca-saldo-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -12px var(--bca-glow);
+  }
+}
+
+.bca-tile-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.bca-tile-lock {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--bca-blue-dark);
+  border: 1.5px solid var(--bca-soft-border);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+
+/* Staggered Entrance Delay untuk 10 Ikon (super halus < 280ms total) */
+.bca-tile:nth-child(1) { animation-delay: 0.02s; }
+.bca-tile:nth-child(2) { animation-delay: 0.05s; }
+.bca-tile:nth-child(3) { animation-delay: 0.08s; }
+.bca-tile:nth-child(4) { animation-delay: 0.11s; }
+.bca-tile:nth-child(5) { animation-delay: 0.14s; }
+.bca-tile:nth-child(6) { animation-delay: 0.17s; }
+.bca-tile:nth-child(7) { animation-delay: 0.20s; }
+.bca-tile:nth-child(8) { animation-delay: 0.23s; }
+.bca-tile:nth-child(9) { animation-delay: 0.26s; }
+.bca-tile:nth-child(10) { animation-delay: 0.29s; }
+
+/* Bottom Navigation Bar Putih + Tombol Tengah Menonjol (Gaya QRIS BCA) */
+.bca-bottom-nav {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -6px 24px -10px rgba(15, 23, 42, 0.12);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bca-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+  transition: color 0.2s ease, transform 0.22s var(--bca-spring);
+}
+.bca-nav-btn.is-active {
+  color: var(--bca-blue-main);
+}
+.bca-nav-btn:active {
+  transform: scale(0.9);
+}
+
+.bca-fab-center {
+  width: 56px;
+  height: 56px;
+  border-radius: 26%;
+  background: linear-gradient(150deg, var(--bca-blue-light) 0%, var(--bca-blue-main) 58%, var(--bca-blue-dark) 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 22px -6px var(--bca-glow);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-18px);
+  transition: transform 0.24s var(--bca-spring), box-shadow 0.24s ease, background 0.3s ease;
+}
+.bca-fab-center:active {
+  transform: translateY(-16px) scale(0.9);
+}
+
+/* Transisi Lembut Antar Halaman Tab Mobile */
+.mobile-page-panel {
+  animation: bcaPageFadeUp 0.28s var(--bca-ease-out) both;
+}
+
+/* Kartu Mutasi Transaksi Mobile (Nyaman Dibaca di HP) */
+.bca-tx-card {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s var(--bca-spring), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.bca-tx-card:active {
+  transform: scale(0.985);
+  border-color: #bfdbfe;
+}
+
+/* Filter Pill Mobile */
+.bca-pill {
+  transition: all 0.2s var(--bca-ease-out);
+}
+.bca-pill.is-active {
+  background: var(--bca-blue-main);
+  color: #ffffff;
+  border-color: var(--bca-blue-main);
+  box-shadow: 0 4px 12px -4px var(--bca-glow);
+}
+
+/* Keyframes Lembut */
+@keyframes bcaTileIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bcaPageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bcaBannerSheen {
+  0%, 75%, 100% { transform: translateX(-120%); }
+  35% { transform: translateX(120%); }
+}
+
+@keyframes bcaSoftPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(0.92); }
+}
+
+/* ============================================================================
+ * ANIMASI LOADING TRAKTOR RODA 4 ALSINTAN BERJALAN (60FPS GPU-ACCELERATED)
+ * ============================================================================ */
+.tractor-stage {
+  position: relative;
+  width: 210px;
+  height: 98px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 70%, #e2e8f0 70%, #cbd5e1 100%);
+  border: 1px solid #e2e8f0;
+}
+
+.tractor-svg-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: 118px;
+  height: 68px;
+  margin-left: -59px;
+  animation: tractorDriveSlide 2.6s ease-in-out infinite;
+}
+
+.tractor-body-group {
+  transform-origin: center bottom;
+  animation: tractorBounce 0.42s ease-in-out infinite;
+}
+
+.tractor-wheel-rear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tractorWheelSpin 0.85s linear infinite;
+}
+
+.tractor-wheel-front {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tractorWheelSpin 0.55s linear infinite;
+}
+
+.tractor-smoke-1 { animation: tractorSmoke 1.1s ease-out infinite; }
+.tractor-smoke-2 { animation: tractorSmoke 1.1s ease-out 0.36s infinite; }
+.tractor-smoke-3 { animation: tractorSmoke 1.1s ease-out 0.72s infinite; }
+
+.tractor-road-track {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 420px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #94a3b8 0 18px, transparent 18px 34px);
+  animation: tractorRoadMove 0.65s linear infinite;
+  opacity: 0.85;
+}
+
+.tractor-grass-track {
+  position: absolute;
+  left: 0;
+  bottom: 26px;
+  width: 420px;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, transparent 0 28px, rgba(16, 185, 129, 0.35) 28px 32px, transparent 32px 62px);
+  animation: tractorRoadMove 1.1s linear infinite;
+}
+
+.tractor-progress-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  position: relative;
+}
+.tractor-progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bca-blue-light), var(--bca-blue-main), var(--bca-blue-dark));
+  animation: tractorProgressSlide 1.3s ease-in-out infinite;
+}
+
+@keyframes tractorWheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tractorBounce {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-1.8px) rotate(-0.6deg); }
+}
+
+@keyframes tractorDriveSlide {
+  0%, 100% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+}
+
+@keyframes tractorRoadMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-68px); }
+}
+
+@keyframes tractorSmoke {
+  0% { opacity: 0.75; transform: translate(0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(-18px, -16px) scale(1.6); }
+}
+
+@keyframes tractorProgressSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bca-tile,
+  .mobile-page-panel,
+  .bca-saldo-banner::after,
+  .bca-status-lamp.is-loading,
+  .tractor-svg-wrap,
+  .tractor-body-group,
+  .tractor-wheel-rear,
+  .tractor-wheel-front,
+  .tractor-road-track,
+  .tractor-grass-track,
+  .tractor-smoke-1,
+  .tractor-smoke-2,
+  .tractor-smoke-3 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

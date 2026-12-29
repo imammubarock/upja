@@ -1,0 +1,13 @@
+{
+  "name": "upja-tegalsari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker Full-Stack (Frontend + API Proxy Apps Script) — UPJA Tunas Harapan",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

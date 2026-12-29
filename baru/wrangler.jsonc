@@ -1,0 +1,26 @@
+{
+  "name": "upja-tegalsari",
+  "main": "src/index.js",
+  "compatibility_date": "2025-05-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./frontend",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "APP_NAME": "UPJA Tunas Harapan - Laporan Keuangan",
+    "API_VERSION": "1.0.0-upja-worker",
+    "GAS_API_URL": "https://script.google.com/macros/s/AKfycbwFeX__1u2rP-ZmCUqeHoMnJodMPyNER0nvGpIHNiLcoh2k1bKhkBMQpeA2mYdUFzBxRw/exec",
+    "UPJA_API_KEY": "UPJA_TEGALSARI_CLOUDFLARE_BRIDGE_2026"
+  }
+}
